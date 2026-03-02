@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التاريخ</title>
+
+<style>
+@font-face {
+  font-family: 'Fatemimaqala';
+  src: url('font/Fatemimaqala.ttf') format('truetype');
+  font-display: swap;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Fatemimaqala','Segoe UI',sans-serif;
+}
+
+body{
+  background:#F3EFE8;
+  display:flex;
+  justify-content:center;
+  padding:10px;
+  color:#503D27;
+}
+
+.app{
+  max-width:460px;
+  width:100%;
+  background:#F3EFE8;
+  border-radius:18px;
+  direction:rtl;
+}
+
+.header{
+  background:#AE8F51;
+  padding:22px;
+  border-radius:18px 18px 0 0;
+}
+
+.header-grid{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.mauze-line{font-size:20px;}
+.its-id{font-size:26px;font-weight:700;}
+
+.home-icon{
+  width:36px;
+  cursor:pointer;
+}
+
+.card{
+  background:#E9DFCF;
+  padding:18px;
+  border-radius:0 0 18px 18px;
+}
+
+.pdf-box{
+  background:#E9DFCF;
+  border:2px solid #503D27;
+  padding:18px;
+  border-radius:12px;
+  margin-bottom:20px;
+  text-align:center;
+  font-size:24px;
+  cursor:pointer;
+}
+
+.gold-header{
+  background:#AE8F51;
+  padding:14px;
+  text-align:center;
+  font-size:24px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+.input-row{margin-bottom:18px;}
+.input-row label{display:block;margin-bottom:6px;}
+.input-row input{
+  width:100%;
+  background:#AE8F51;
+  border:none;
+  border-radius:12px;
+  padding:12px;
+  font-size:16px;
+  text-align:right;
+}
+
+.textarea{
+  width:100%;
+  background:#AE8F51;
+  border:none;
+  border-radius:16px;
+  padding:16px;
+  margin:18px 0;
+  min-height:100px;
+  text-align:right;
+}
+
+.upload-section{margin-top:15px;}
+
+.upload-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  direction:ltr;
+}
+
+.upload-label{
+  font-size:20px;
+  margin-left:auto;
+}
+
+.upload-box{
+  background:#AE8F51;
+  padding:16px 24px;
+  border-radius:25px;
+  cursor:pointer;
+  position:relative;
+}
+
+.upload-box input{
+  position:absolute;
+  opacity:0;
+  width:100%;
+  height:100%;
+  left:0;
+  top:0;
+  cursor:pointer;
+}
+
+/* Preview */
+.file-preview{
+  background:#AE8F51;
+  margin-top:10px;
+  padding:10px;
+  border-radius:18px;
+  display:none;
+  justify-content:space-between;
+  direction:ltr;
+}
+
+/* Progress */
+.progress-bar{
+  width:100%;
+  height:18px;
+  background:#F3EFE8;
+  margin-top:8px;
+  display:none;
+}
+
+.progress-fill{
+  height:100%;
+  background:#503D27;
+  width:0%;
+}
+
+.submit-btn{
+  width:100%;
+  background:#503D27;
+  color:#F3EFE8;
+  padding:18px;
+  border:none;
+  border-radius:20px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+#globalPopup{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  right:20px;
+  background:#503D27;
+  color:#fff;
+  text-align:center;
+  padding:15px;
+  display:none;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">
+  <div class="header-grid">
+    <div>
+      <div class="mauze-line">موضوع: <span id="headerMauze">---</span></div>
+      <div class="its-id" id="headerITS">00000000</div>
+    </div>
+    <img src="images/homeicon.png" class="home-icon" onclick="history.back()">
+  </div>
+</div>
+
+<div class="card">
+
+<div class="pdf-box" id="tarikhPdfBtn">
+التاريخ - حضور اعلى ط ع
+</div>
+
+<div class="gold-header">رپورٹ</div>
+
+<div class="input-row">
+<label>مؤمن ITS ID:</label>
+<input type="text" id="muminIts">
+</div>
+
+<div class="input-row">
+<label>Q/M/Z No:</label>
+<input type="text" id="qmzNo">
+</div>
+
+<textarea class="textarea" id="tehroZikr" placeholder="امكان مطابق تہرو ني ذكر"></textarea>
+<textarea class="textarea" id="nadarAmal" placeholder="حضور اعلى ط ع نوادر / نادر عمل ني ذكر"></textarea>
+<textarea class="textarea" id="barkatZikr" placeholder="بركة انے فائدة ني ذكر"></textarea>
+
+<div class="upload-section">
+  <div class="upload-row">
+    <div class="upload-box">
+      Upload File
+      <input type="file" id="fileInput">
+    </div>
+    <div class="upload-label">تصاوير</div>
+  </div>
+
+  <div id="filePreview" class="file-preview">
+    <span id="fileName"></span>
+    <button type="button" onclick="removeFile()">✕</button>
+  </div>
+
+  <div id="progressBar" class="progress-bar">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+</div>
+
+<textarea class="textarea" id="comments" placeholder="ناياب عمل / ملاحظة"></textarea>
+
+<button class="submit-btn" id="submitBtn">Submit</button>
+
+</div>
+</div>
+
+<div id="globalPopup"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzM5z3Morxczbveurlwuk_DRJ5OIQuHIn70H1atOtzj28JMqz0pQ9OWiFwBWgCAdak3Kg/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZiQMHJFJvnQ0t5DBhHhDBAEfIUkg8e435_K9wiPTjuYVCnPCbw3Xxnw_Ey1gKjKOTHA/exec";
+const PAGE_FOLDER_NAME = "attarikh page photo";
+
+const itsFromStorage = localStorage.getItem("itsId") || "";
+const nameFromStorage = localStorage.getItem("name") || "";
+const mauzeFromStorage = localStorage.getItem("mauze") || "";
+
+document.getElementById("headerITS").innerText = itsFromStorage;
+document.getElementById("headerMauze").innerText = mauzeFromStorage;
+
+document.getElementById("tarikhPdfBtn").addEventListener("click", function(){
+  const pdfLink = localStorage.getItem("tarikhQmz");
+  if(!pdfLink){ alert("PDF not available."); return; }
+  window.open(pdfLink, "_blank");
+});
+
+/* Upload System */
+
+const fileInput = document.getElementById("fileInput");
+const filePreview = document.getElementById("filePreview");
+const fileName = document.getElementById("fileName");
+const progressBar = document.getElementById("progressBar");
+const progressFill = document.getElementById("progressFill");
+
+let selectedFile = null;
+
+fileInput.addEventListener("change", function(){
+  selectedFile = this.files[0];
+  if(selectedFile){
+    fileName.innerText = selectedFile.name;
+    filePreview.style.display = "flex";
+  }
+});
+
+window.removeFile = function(){
+  selectedFile = null;
+  fileInput.value = "";
+  filePreview.style.display = "none";
+  progressBar.style.display = "none";
+  progressFill.style.width = "0%";
+};
+
+async function uploadFileIfExists(){
+  if(!selectedFile) return "";
+  progressBar.style.display = "block";
+  progressFill.style.width = "30%";
+
+  const reader = new FileReader();
+  const base64Data = await new Promise(resolve=>{
+    reader.onload = ()=> resolve(reader.result.split(',')[1]);
+    reader.readAsDataURL(selectedFile);
+  });
+
+  progressFill.style.width = "70%";
+
+  const uploadResponse = await fetch(UPLOAD_URL,{
+    method:"POST",
+    headers:{ "Content-Type":"text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      action:"uploadFile",
+      pageName: PAGE_FOLDER_NAME,
+      fileName: selectedFile.name,
+      mimeType: selectedFile.type,
+      fileData: base64Data
+    })
+  });
+
+  const result = await uploadResponse.json();
+  progressFill.style.width = "100%";
+
+  if(result.status !== "success"){
+    throw new Error(result.message);
+  }
+
+  return result.fileUrl;
+}
+
+function showPopup(msg){
+  const p=document.getElementById("globalPopup");
+  p.innerText=msg;
+  p.style.display="block";
+  setTimeout(()=>p.style.display="none",2500);
+}
+
+document.getElementById("submitBtn").addEventListener("click", async function(){
+
+  this.disabled = true;
+  this.innerText = "Submitting...";
+
+  try{
+
+    const uploadedFileUrl = await uploadFileIfExists();
+
+    await fetch(BACKEND_URL,{
+      method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        page_identifier:"AtTarikh Answers",
+        its: itsFromStorage,
+        name: nameFromStorage,
+        mauze: mauzeFromStorage,
+        answer:{
+          mumin_its_id: document.getElementById("muminIts").value,
+          qmz_no: document.getElementById("qmzNo").value,
+          tehro_ni_zikr: document.getElementById("tehroZikr").value,
+          nadar_amal_zikr: document.getElementById("nadarAmal").value,
+          barkat_zikr: document.getElementById("barkatZikr").value,
+          tasavir_url: uploadedFileUrl,
+          comments: document.getElementById("comments").value
+        }
+      })
+    });
+
+    showPopup("✅ Submitted Successfully");
+
+  }catch(error){
+    console.error(error);
+    showPopup("❌ Submission Failed");
+  }
+
+  this.disabled = false;
+  this.innerText = "Submit";
+
+});
+
+});
+</script>
+
+</body>
+</html>

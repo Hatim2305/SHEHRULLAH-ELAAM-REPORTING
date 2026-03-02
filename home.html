@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+
+<style>
+
+/* ================= FONT ================= */
+@font-face {
+    font-family: 'Fatemimaqala';
+    src: url("./font/Fatemimaqala.ttf") format("truetype");
+}
+
+/* ================= BODY ================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Fatemimaqala', sans-serif;
+    background: url("./images/background.png") no-repeat center center/cover;
+    direction: ltr; /* Layout stays normal */
+}
+
+/* ================= APP ================= */
+.app {
+    max-width: 420px;
+    margin: auto;
+    min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+.header {
+    background: #b3935c;
+    padding: 20px;
+    border-bottom-left-radius: 35px;
+    border-bottom-right-radius: 35px;
+    color: #3b2a15;
+}
+
+/* Top row (Menu LEFT, ITS RIGHT) */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: ltr;
+    font-size: 20px;
+}
+
+.menu-icon {
+    cursor: pointer;
+}
+
+.its-id {
+    font-weight: bold;
+}
+
+/* Arabic text only */
+.header-info {
+    margin-top: 15px;
+    line-height: 1.7;
+    font-size: 18px;
+    direction: rtl;
+    text-align: right;
+}
+
+/* ================= OUTLINE BUTTON ================= */
+.outline-btn {
+    width: 90%;
+    padding: 14px;
+    margin: 12px auto;
+    display: block;
+    border-radius: 30px;
+    border: 2px solid #b3935c;
+    background: #f3ede2;
+    font-size: 20px;
+    font-family: 'Fatemimaqala';
+    direction: rtl;
+    text-align: center;
+}
+
+/* ================= GRID ================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 15px;
+}
+
+.grid-box img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* ================= GOLD BUTTON ================= */
+.gold-btn {
+    width: 90%;
+    padding: 15px;
+    margin: 20px auto;
+    display: block;
+    border-radius: 35px;
+    border: none;
+    background: linear-gradient(to right, #3b2a15, #6b4f2b);
+    color: white;
+    font-size: 22px;
+    font-family: 'Fatemimaqala';
+    direction: rtl;
+}
+
+/* ================= PDF MODAL ================= */
+.media-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.media-modal.show {
+    display: flex;
+}
+
+.media-box {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    padding: 15px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+iframe {
+    border: none;
+    border-radius: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <div class="header-top">
+            <!-- LEFT -->
+            <div class="menu-icon">☰</div>
+
+            <!-- RIGHT -->
+            <div class="its-id" id="headerITS">00000000</div>
+        </div>
+
+        <div class="header-info">
+            <div>ملاسم: <span id="headerName">-</span></div>
+            <div>موضوع: <span id="headerMauze">-</span></div>
+        </div>
+
+    </div>
+
+    <!-- TOP BUTTONS -->
+    <button class="outline-btn" onclick="openFarman()">فرمان</button>
+    <button class="outline-btn" onclick="openMaloomat()">معلومات</button>
+
+    <!-- GRID -->
+    <div class="grid">
+
+        <a href="general.html" class="grid-box">
+            <img src="images/GENERAL Card.png">
+        </a>
+
+        <a href="niyat.html" class="grid-box">
+            <img src="images/Niyat faram Card.png">
+        </a>
+
+        <a href="araiz.html" class="grid-box">
+            <img src="images/Araiz Card.png">
+        </a>
+
+        <a href="tarikh.html" class="grid-box">
+            <img src="images/Tarikh Card.png">
+        </a>
+
+        <a href="zabihat.html" class="grid-box">
+            <img src="images/Zabihat Card.png">
+        </a>
+
+        <a href="alwisaal.html" class="grid-box">
+            <img src="images/Al Wisaal Card.png">
+        </a>
+
+    </div>
+
+    <!-- BOTTOM BUTTON -->
+    <button class="gold-btn">پوڙت</button>
+
+</div>
+
+<!-- PDF MODAL -->
+<div id="pdfModal" class="media-modal" onclick="outsideClose(event)">
+    <div class="media-box">
+        <div class="close-btn" onclick="closePDF()">✕</div>
+        <iframe id="pdfFrame" width="100%" height="500px"></iframe>
+    </div>
+</div>
+
+<script>
+
+/* ================= LOAD USER DATA ================= */
+
+const itsId = localStorage.getItem("itsId");
+const name = localStorage.getItem("name");
+const mauze = localStorage.getItem("mauze");
+
+/* Redirect if not logged in */
+if (!itsId) {
+    window.location.href = "index.html";
+}
+
+document.getElementById("headerITS").innerText = itsId;
+document.getElementById("headerName").innerText = name || "-";
+document.getElementById("headerMauze").innerText = mauze || "-";
+
+/* ================= PDF FUNCTIONS ================= */
+
+function openFarman(){
+    document.getElementById("pdfFrame").src = "media/farman.pdf";
+    document.getElementById("pdfModal").classList.add("show");
+}
+
+function openMaloomat(){
+    document.getElementById("pdfFrame").src = "media/SHEHRULLAH ELAAM INSTRUCTIONS.pdf";
+    document.getElementById("pdfModal").classList.add("show");
+}
+
+function closePDF(){
+    document.getElementById("pdfFrame").src = "";
+    document.getElementById("pdfModal").classList.remove("show");
+}
+
+function outsideClose(event){
+    if(event.target.id === "pdfModal"){
+        closePDF();
+    }
+}
+
+</script>
+
+</body>
+</html>

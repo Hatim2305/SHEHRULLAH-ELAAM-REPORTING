@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عرائض</title>
+
+<style>
+@font-face {
+  font-family: 'Fatemimaqala';
+  src: url('font/Fatemimaqala.ttf') format('truetype');
+  font-display: swap;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Fatemimaqala','Segoe UI',sans-serif;
+}
+
+body{
+  background:#F3EFE8;
+  display:flex;
+  justify-content:center;
+  padding:10px;
+  color:#503D27;
+}
+
+.app{
+  max-width:460px;
+  width:100%;
+  background:#F3EFE8;
+  border-radius:20px;
+  overflow:hidden;
+  direction:rtl;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+  background:#AE8F51;
+  padding:22px;
+  border-radius:20px 20px 0 0;
+}
+
+.header-grid{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header-left{
+  display:flex;
+  flex-direction:column;
+}
+
+.mauze-line{font-size:20px;}
+.its-id{font-size:26px;font-weight:bold;}
+
+.home-icon{
+  width:36px;
+  cursor:pointer;
+}
+
+/* ================= PDF BOX ================= */
+
+.pdf-box{
+  background:#E2DACB;
+  border:2px solid #483524;
+  border-radius:25px;
+  padding:20px;
+  margin:20px;
+  text-align:center;
+  cursor:pointer;
+}
+
+.pdf-title{
+  font-size:24px;
+  line-height:1.4;
+}
+
+/* ================= CARD ================= */
+
+.card{
+  background:#E9DFCF;
+  padding:20px;
+  margin:0 15px 20px;
+  border-radius:25px;
+}
+
+.gold-header{
+  background:linear-gradient(to right,#483524,#b3935a);
+  color:#fff;
+  padding:14px;
+  text-align:center;
+  border-radius:25px;
+  margin-bottom:20px;
+  font-size:20px;
+}
+
+/* ================= INPUT ================= */
+
+.input-row{
+  margin-bottom:18px;
+}
+
+.input-row label{
+  display:block;
+  margin-bottom:6px;
+}
+
+.input-row input,
+.input-row select{
+  width:100%;
+  background:#AE8F51;
+  border:none;
+  border-radius:25px;
+  padding:12px 15px;
+  color:#fff;
+  font-size:16px;
+  text-align:right;
+}
+
+/* ================= CHECKBOX ================= */
+
+.checkbox-row{
+  margin:18px 0;
+}
+
+.checkbox-row-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.checkbox-row input[type="checkbox"]{
+  width:22px;
+  height:22px;
+}
+
+/* ALWAYS VISIBLE DETAILS INPUT */
+.details-input{
+  width:100%;
+  margin-top:10px;
+  background:#AE8F51;
+  border:none;
+  border-radius:25px;
+  padding:10px 15px;
+  color:#fff;
+}
+
+/* ================= UPLOAD ================= */
+
+.upload-section{
+  margin-top:15px;
+}
+
+.upload-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  direction:ltr;
+}
+
+.upload-label{
+  margin-left:auto;
+  font-size:18px;
+}
+
+.upload-box{
+  background:#AE8F51;
+  padding:14px 24px;
+  border-radius:25px;
+  cursor:pointer;
+  position:relative;
+  color:#fff;
+}
+
+.upload-box input{
+  position:absolute;
+  opacity:0;
+  width:100%;
+  height:100%;
+  left:0;
+  top:0;
+  cursor:pointer;
+}
+
+.file-preview{
+  background:#AE8F51;
+  margin-top:10px;
+  padding:10px;
+  border-radius:18px;
+  display:none;
+  justify-content:space-between;
+  direction:ltr;
+}
+
+.progress-bar{
+  width:100%;
+  height:18px;
+  background:#F3EFE8;
+  margin-top:8px;
+  display:none;
+}
+
+.progress-fill{
+  height:100%;
+  background:#503D27;
+  width:0%;
+}
+
+/* ================= TEXTAREA ================= */
+
+.textarea{
+  width:100%;
+  background:#AE8F51;
+  border:none;
+  border-radius:25px;
+  padding:15px;
+  margin:20px 0;
+  min-height:100px;
+  text-align:right;
+  color:#fff;
+}
+
+/* ================= SUBMIT ================= */
+
+.submit-btn{
+  width:100%;
+  background:#503D27;
+  color:#fff;
+  padding:16px;
+  border:none;
+  border-radius:25px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+#globalPopup{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  right:20px;
+  background:#503D27;
+  color:#fff;
+  text-align:center;
+  padding:15px;
+  display:none;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-grid">
+    <div class="header-left">
+      <div class="mauze-line">موضوع: <span id="headerMauze">---</span></div>
+      <div class="its-id" id="headerITS">00000000</div>
+    </div>
+    <img src="images/homeicon.png" class="home-icon" onclick="history.back()">
+  </div>
+</div>
+
+<!-- PDF BOX -->
+<div class="pdf-box" onclick="openAraizPdf()">
+عرائض-الحضرة العاليةالنورانية<br>
+اشرق الله انوارها
+</div>
+
+<!-- REPORT CARD -->
+<div class="card">
+
+<div class="gold-header">عرض رپورٹ</div>
+
+<div class="input-row">
+<label>مؤمن ITS ID:</label>
+<input type="text">
+</div>
+
+<div class="input-row">
+<label>عرض ID:</label>
+<input type="text">
+</div>
+
+<!-- STATUS DROPDOWN -->
+<div class="input-row">
+<label>عرض Status:</label>
+<select>
+<option value="">Select</option>
+<option>DONE</option>
+<option>CONTACTED (IN PROCESS)</option>
+<option>CONTACTED (BUT PENDING)</option>
+<option>NOT CONTACTED</option>
+</select>
+</div>
+
+<!-- CHECKBOX + TEXTBOX ALWAYS -->
+<div class="checkbox-row">
+  <div class="checkbox-row-top">
+    <label>مؤمن نو كام تهائي يہ واسطے سعي كيدي؟</label>
+    <input type="checkbox">
+  </div>
+  <input type="text" class="details-input" placeholder="تفاصيل">
+</div>
+
+<div class="checkbox-row">
+  <div class="checkbox-row-top">
+    <label>متعلق شخص / ادارة سي متابعة كيدو؟</label>
+    <input type="checkbox">
+  </div>
+</div>
+
+<!-- FINAL STATUS -->
+<div class="input-row">
+<label>عرض Final Status:</label>
+<select>
+<option value="">Select</option>
+<option>DONE</option>
+<option>CONTACTED (IN PROCESS)</option>
+<option>CONTACTED (BUT PENDING)</option>
+<option>NOT CONTACTED</option>
+</select>
+</div>
+
+<!-- UPLOAD -->
+<div class="upload-section">
+  <div class="upload-row">
+    <div class="upload-box">
+      Upload File
+      <input type="file" id="fileInput">
+    </div>
+    <div class="upload-label">تصاوير</div>
+  </div>
+
+  <div id="filePreview" class="file-preview">
+    <span id="fileName"></span>
+    <button onclick="removeFile()">✕</button>
+  </div>
+
+  <div id="progressBar" class="progress-bar">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+</div>
+
+<textarea class="textarea" placeholder="ناياب عمل / ملاحظة"></textarea>
+
+<button class="submit-btn" id="submitBtn">Submit</button>
+
+</div>
+</div>
+
+<div id="globalPopup"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+/* ================= CONFIG ================= */
+
+const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzM5z3Morxczbveurlwuk_DRJ5OIQuHIn70H1atOtzj28JMqz0pQ9OWiFwBWgCAdak3Kg/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZiQMHJFJvnQ0t5DBhHhDBAEfIUkg8e435_K9wiPTjuYVCnPCbw3Xxnw_Ey1gKjKOTHA/exec";
+const PAGE_FOLDER_NAME = "araiz page photo";
+
+/* ================= HEADER ================= */
+
+const itsFromStorage = localStorage.getItem("itsId") || "12345678";
+const nameFromStorage = localStorage.getItem("name") || "";
+const mauzeFromStorage = localStorage.getItem("mauze") || "";
+
+document.getElementById("headerITS").innerText = itsFromStorage;
+document.getElementById("headerMauze").innerText = mauzeFromStorage;
+
+/* ================= SAFE PDF OPEN ================= */
+
+window.openAraizPdf = function(){
+
+    const pdfLink = localStorage.getItem("araizPdf");
+
+    console.log("Araiz PDF:", pdfLink);
+
+    if (!pdfLink || pdfLink === "undefined" || pdfLink.trim() === "") {
+        alert("PDF not available for this user.");
+        return;
+    }
+
+    window.open(pdfLink, "_blank");
+};
+
+/* ================= FILE SYSTEM ================= */
+
+const fileInput = document.getElementById("fileInput");
+const preview = document.getElementById("filePreview");
+const fileName = document.getElementById("fileName");
+const progressBar = document.getElementById("progressBar");
+const progressFill = document.getElementById("progressFill");
+const submitBtn = document.getElementById("submitBtn");
+
+let selectedFile = null;
+
+fileInput.addEventListener("change", function(){
+  selectedFile = this.files[0];
+  if(selectedFile){
+    fileName.innerText = selectedFile.name;
+    preview.style.display = "flex";
+  }
+});
+
+window.removeFile = function(){
+  selectedFile = null;
+  fileInput.value = "";
+  preview.style.display = "none";
+  progressBar.style.display = "none";
+  progressFill.style.width = "0%";
+};
+
+/* ================= POPUP ================= */
+
+function showPopup(msg){
+  const p = document.getElementById("globalPopup");
+  p.innerText = msg;
+  p.style.display = "block";
+  setTimeout(()=> p.style.display="none",2500);
+}
+
+/* ================= SUBMIT ================= */
+
+submitBtn.addEventListener("click", async function(){
+
+  submitBtn.disabled = true;
+  submitBtn.innerText = "Submitting...";
+
+  try {
+
+    let uploadedFileUrl = "";
+
+    /* ===== FILE UPLOAD ===== */
+
+    if(selectedFile){
+
+      progressBar.style.display = "block";
+      progressFill.style.width = "30%";
+
+      const reader = new FileReader();
+
+      const base64Data = await new Promise(resolve=>{
+        reader.onload = ()=> resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(selectedFile);
+      });
+
+      const uploadResponse = await fetch(UPLOAD_URL,{
+        method:"POST",
+        headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action:"uploadFile",
+          pageName: PAGE_FOLDER_NAME,
+          fileName: selectedFile.name,
+          mimeType: selectedFile.type,
+          fileData: base64Data
+        })
+      });
+
+      const uploadResult = await uploadResponse.json();
+
+      if(uploadResult.status === "success"){
+        uploadedFileUrl = uploadResult.fileUrl;
+      } else {
+        throw new Error(uploadResult.message);
+      }
+
+      progressFill.style.width = "100%";
+    }
+
+    /* ===== COLLECT FORM VALUES ===== */
+
+    const muminIts = document.querySelectorAll(".input-row input")[0].value;
+    const arazId = document.querySelectorAll(".input-row input")[1].value;
+    const arazStatus = document.querySelectorAll(".input-row select")[0].value;
+
+    const saiKidi = document.querySelectorAll(".checkbox-row input[type='checkbox']")[0].checked;
+    const tafaseel = document.querySelector(".details-input").value;
+    const mutabiqa = document.querySelectorAll(".checkbox-row input[type='checkbox']")[1].checked;
+
+    const finalStatus = document.querySelectorAll(".input-row select")[1].value;
+    const comments = document.querySelector(".textarea").value;
+
+    /* ===== SEND TO BACKEND ===== */
+
+    await fetch(BACKEND_URL,{
+      method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        page_identifier:"Araiz Answers",
+        its: itsFromStorage,
+        name: nameFromStorage,
+        mauze: mauzeFromStorage,
+        answer:{
+          mumin_its_id: muminIts,
+          araz_id: arazId,
+          araz_status: arazStatus,
+          sai_kidi: saiKidi,
+          tafaseel: tafaseel,
+          mutabiqa: mutabiqa,
+          final_status: finalStatus,
+          comments: comments,
+          tasavir_url: uploadedFileUrl
+        }
+      })
+    });
+
+    showPopup("✅ Submitted Successfully");
+
+  } catch(error){
+    console.error(error);
+    showPopup("❌ Submission Failed");
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.innerText = "Submit";
+
+});
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نية فارم</title>
+
+<style>
+@font-face {
+  font-family: 'Fatemimaqala';
+  src: url('font/Fatemimaqala.ttf') format('truetype');
+  font-display: swap;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Fatemimaqala','Segoe UI',sans-serif;
+}
+
+body{
+  background:#F3EFE8;
+  display:flex;
+  justify-content:center;
+  padding:10px;
+  color:#503D27;
+}
+
+.app{
+  max-width:460px;
+  width:100%;
+  background:#F3EFE8;
+  border-radius:18px;
+  direction:rtl;
+}
+
+/* HEADER */
+.header{
+  background:#AE8F51;
+  padding:22px;
+  border-radius:18px 18px 0 0;
+}
+
+.header-grid{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.mauze-line{font-size:20px;}
+.its-id{font-size:26px;font-weight:700;}
+
+.home-icon{
+  width:36px;
+  cursor:pointer;
+}
+
+/* CARD */
+.card{
+  background:#E9DFCF;
+  padding:18px;
+}
+
+.gold-header{
+  background:#AE8F51;
+  padding:14px;
+  text-align:center;
+  font-size:22px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+/* INPUT ROW */
+.input-row{
+  margin-bottom:18px;
+}
+
+.input-row label{
+  display:block;
+  margin-bottom:6px;
+  font-size:18px;
+}
+
+.input-row input{
+  width:100%;
+  background:#AE8F51;
+  border:none;
+  border-radius:12px;
+  padding:12px;
+  color:#fff;
+  font-size:16px;
+  text-align:right;
+}
+
+/* CHECKBOX */
+.checkbox-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:14px 0;
+}
+
+.checkbox-row input{
+  width:22px;
+  height:22px;
+}
+
+/* UPLOAD */
+.upload-section{margin-top:15px;}
+
+.upload-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  direction:ltr;
+}
+
+.upload-label{
+  font-size:20px;
+  margin-left:auto;
+}
+
+.upload-box{
+  background:#AE8F51;
+  padding:16px 24px;
+  border-radius:25px;
+  cursor:pointer;
+  position:relative;
+}
+
+.upload-box input{
+  position:absolute;
+  opacity:0;
+  width:100%;
+  height:100%;
+  left:0;
+  top:0;
+  cursor:pointer;
+}
+
+.file-preview{
+  background:#AE8F51;
+  margin-top:10px;
+  padding:12px;
+  border-radius:18px;
+  display:none;
+  justify-content:space-between;
+  direction:ltr;
+}
+
+.progress-bar{
+  width:100%;
+  height:18px;
+  background:#F3EFE8;
+  margin-top:8px;
+  display:none;
+}
+
+.progress-fill{
+  height:100%;
+  background:#503D27;
+  width:0%;
+}
+
+/* TEXTAREA */
+.textarea{
+  width:100%;
+  background:#AE8F51;
+  border:none;
+  border-radius:16px;
+  padding:16px;
+  margin:18px 0;
+  min-height:120px;
+  text-align:right;
+}
+
+/* SUBMIT */
+.submit-btn{
+  width:100%;
+  background:#503D27;
+  color:#F3EFE8;
+  padding:18px;
+  border:none;
+  border-radius:20px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+#globalPopup{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  right:20px;
+  background:#503D27;
+  color:#fff;
+  text-align:center;
+  padding:18px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-grid">
+    <div>
+      <div class="mauze-line">موضوع: <span id="headerMauze">---</span></div>
+      <div class="its-id" id="headerITS">00000000</div>
+    </div>
+    <img src="images/homeicon.png" class="home-icon" onclick="history.back()">
+  </div>
+</div>
+
+<div class="card">
+
+<div class="gold-header">نية فارم رپورٹ</div>
+
+<!-- ALL QUESTIONS FROM TSX -->
+
+<div class="input-row">
+<label>مؤمن ITS ID:</label>
+<input type="text" id="itsInput">
+</div>
+
+<div class="input-row">
+<label>جملةً كتنا اشخاص حاضر هتا؟</label>
+<input type="text" id="totalPeople">
+</div>
+
+<div class="checkbox-row">
+<label>حضرة عالية نورانية اشرق الله انوارها ني عظمة ني ذكر كيدي؟</label>
+<input type="checkbox" id="q1">
+</div>
+
+<div class="checkbox-row">
+<label>مؤمن وعده ياكہ نية كرے اهني اهمية ني ذكر كيدي؟</label>
+<input type="checkbox" id="q2">
+</div>
+
+<div class="checkbox-row">
+<label>نية فارم ني اهمية ني ذكر كيدي؟</label>
+<input type="checkbox" id="q3">
+</div>
+
+<div class="input-row">
+<label>اٰپ يے كتنا نية نا فارم مؤمنين نے پهنچايا؟</label>
+<input type="text" id="q4">
+</div>
+
+<div class="checkbox-row">
+<label>مؤمنين نے ادارة الاعلام نا App نو video بتايو؟</label>
+<input type="checkbox" id="q5">
+</div>
+
+<div class="input-row">
+<label>كتنا اشخاص نے App Download كراوي نے App نا باره ما تفہيم كيدي؟</label>
+<input type="text" id="q6">
+</div>
+
+<div class="checkbox-row">
+<label>مؤمنين يہ جہ سگلي نيتو كيدي چھے يہ نيتو نے پوري كروا واسطے اهتمام كيدو؟</label>
+<input type="checkbox" id="q7">
+</div>
+
+<div class="input-row">
+<label>تمام ذكرو كروا ما كتنو وقت تهيو؟</label>
+<input type="text" id="q8">
+</div>
+
+<!-- UPLOAD -->
+
+<div class="upload-section">
+  <div class="upload-row">
+    <div class="upload-box">
+      Upload File
+      <input type="file" id="fileInput">
+    </div>
+    <div class="upload-label">تصاوير</div>
+  </div>
+
+  <div id="filePreview" class="file-preview">
+    <span id="fileName"></span>
+    <button onclick="removeFile()">✕</button>
+  </div>
+
+  <div id="progressBar" class="progress-bar">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+</div>
+
+<textarea class="textarea" id="notes" placeholder="ناياب عمل / ملاحظة"></textarea>
+
+<button class="submit-btn" id="submitBtn">Submit</button>
+
+</div>
+</div>
+
+<div id="globalPopup"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+/* ================= CONFIG ================= */
+
+const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzM5z3Morxczbveurlwuk_DRJ5OIQuHIn70H1atOtzj28JMqz0pQ9OWiFwBWgCAdak3Kg/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZiQMHJFJvnQ0t5DBhHhDBAEfIUkg8e435_K9wiPTjuYVCnPCbw3Xxnw_Ey1gKjKOTHA/exec";
+const PAGE_FOLDER_NAME = "niyat faram page upload";
+
+/* ================= HEADER ================= */
+
+const itsFromStorage = localStorage.getItem('itsId') || "";
+const nameFromStorage = localStorage.getItem('name') || "";
+const mauzeFromStorage = localStorage.getItem('mauze') || "";
+
+document.getElementById('headerITS').innerText = itsFromStorage;
+document.getElementById('headerMauze').innerText = mauzeFromStorage;
+
+/* ================= FILE ================= */
+
+const fileInput = document.getElementById("fileInput");
+const preview = document.getElementById("filePreview");
+const fileName = document.getElementById("fileName");
+const progressBar = document.getElementById("progressBar");
+const progressFill = document.getElementById("progressFill");
+const submitBtn = document.getElementById("submitBtn");
+
+let selectedFile = null;
+
+fileInput.addEventListener("change", function(){
+  selectedFile = this.files[0];
+  if(selectedFile){
+    fileName.innerText = selectedFile.name;
+    preview.style.display = "flex";
+  }
+});
+
+window.removeFile = function(){
+  selectedFile = null;
+  fileInput.value = "";
+  preview.style.display = "none";
+  progressBar.style.display = "none";
+  progressFill.style.width = "0%";
+};
+
+/* ================= POPUP ================= */
+
+function showPopup(msg){
+  const p = document.getElementById("globalPopup");
+  p.innerText = msg;
+  p.style.display = "block";
+  setTimeout(()=> p.style.display="none",2500);
+}
+
+/* ================= SUBMIT ================= */
+
+submitBtn.addEventListener("click", async function(){
+
+  submitBtn.disabled = true;
+  submitBtn.innerText = "Submitting...";
+
+  try {
+
+    let uploadedFileUrl = "";
+
+    /* ===== FILE UPLOAD ===== */
+
+    if(selectedFile){
+
+      progressBar.style.display = "block";
+      progressFill.style.width = "30%";
+
+      const reader = new FileReader();
+
+      const base64Data = await new Promise(resolve=>{
+        reader.onload = ()=> resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(selectedFile);
+      });
+
+      const uploadResponse = await fetch(UPLOAD_URL,{
+        method:"POST",
+        headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action:"uploadFile",
+          pageName: "niyat faram page upload",
+          fileName: selectedFile.name,
+          mimeType: selectedFile.type,
+          fileData: base64Data
+        })
+      });
+
+      const uploadResult = await uploadResponse.json();
+
+      if(uploadResult.status === "success"){
+        uploadedFileUrl = uploadResult.fileUrl;
+      } else {
+        throw new Error(uploadResult.message);
+      }
+
+      progressFill.style.width = "100%";
+    }
+
+    /* ===== SEND DATA (MATCHING YOUR BACKEND) ===== */
+
+    await fetch(BACKEND_URL,{
+      method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        page_identifier:"NiyatFaram Answers",
+        its: itsFromStorage,
+        name: nameFromStorage,
+        mauze: mauzeFromStorage,
+        answer:{
+          mumin_its_id: document.getElementById("itsInput").value,
+          hazir: document.getElementById("totalPeople").value,
+          azmat_zikr: document.getElementById("q1").checked,
+          niyat_zikr: document.getElementById("q2").checked,
+          niyat_faram_zikr: document.getElementById("q3").checked,
+          farmo_pahochaya: document.getElementById("q4").value,
+          video_batayu: document.getElementById("q5").checked,
+          app_download_karavi: document.getElementById("q6").value,
+          ehtamam_kido: document.getElementById("q7").checked,
+          waqt: document.getElementById("q8").value,
+          comments: document.getElementById("notes").value,
+          tasavir_url: uploadedFileUrl
+        }
+      })
+    });
+
+    showPopup("✅ Submitted Successfully");
+
+  } catch(error){
+    console.error(error);
+    showPopup("❌ Submission Failed");
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.innerText = "Submit";
+
+});
+
+});
+</script>
+
+</body>
+</html>

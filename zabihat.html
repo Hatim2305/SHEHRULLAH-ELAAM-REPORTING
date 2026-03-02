@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذبيحة</title>
+
+<style>
+@font-face {
+  font-family: 'Fatemimaqala';
+  src: url('font/Fatemimaqala.ttf') format('truetype');
+  font-display: swap;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Fatemimaqala','Segoe UI',sans-serif;
+}
+
+body{
+  background:#F3EFE8;
+  display:flex;
+  justify-content:center;
+  padding:10px;
+  color:#503D27;
+}
+
+.app{
+  max-width:460px;
+  width:100%;
+  background:#F3EFE8;
+  border-radius:18px;
+  direction:rtl;
+}
+
+/* HEADER */
+.header{
+  background:#AE8F51;
+  padding:22px;
+  border-radius:18px 18px 0 0;
+}
+
+.header-grid{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.page-title{font-size:26px;font-weight:700;}
+.its-id{font-size:24px;font-weight:700;}
+.mauze-line{font-size:18px;}
+
+.home-icon{
+  width:36px;
+  cursor:pointer;
+}
+
+/* CARD */
+.card{
+  background:#E9DFCF;
+  padding:18px;
+  margin-bottom:18px;
+  border-radius:18px;
+}
+
+/* PDF BUTTON */
+.pdf-box{
+  background:#E9DFCF;
+  border:2px solid #503D27;
+  padding:18px;
+  border-radius:12px;
+  margin:18px 0;
+  text-align:center;
+  font-size:24px;
+  color:#503D27;
+  cursor:pointer;
+}
+
+/* SECTION TITLE */
+.gold-header{
+  background:#AE8F51;
+  padding:14px;
+  text-align:center;
+  font-size:24px;
+  color:#503D27;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+/* INPUT */
+.input-row{
+  margin-bottom:18px;
+}
+
+.input-row label{
+  display:block;
+  margin-bottom:6px;
+  font-size:18px;
+}
+
+.input-row input{
+  width:100%;
+  background:#AE8F51;
+  border:none;
+  border-radius:12px;
+  padding:12px;
+  font-size:18px;
+  color:#503D27;
+  text-align:right;
+}
+
+/* TEXTAREA */
+.textarea{
+  width:100%;
+  background:#AE8F51;
+  border:none;
+  border-radius:16px;
+  padding:16px;
+  margin:18px 0;
+  min-height:110px;
+  font-size:24px;
+  color:#503D27;
+  text-align:right;
+}
+
+.textarea::placeholder{
+  color:#503D27;
+}
+
+/* UPLOAD */
+.upload-section{margin-top:15px;}
+
+.upload-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  direction:ltr;
+  margin-bottom:18px;
+}
+
+.upload-label{
+  font-size:20px;
+  margin-left:auto;
+}
+
+.upload-box{
+  background:#AE8F51;
+  padding:16px 24px;
+  border-radius:25px;
+  cursor:pointer;
+  position:relative;
+  color:#503D27;
+}
+
+.upload-box input{
+  position:absolute;
+  opacity:0;
+  width:100%;
+  height:100%;
+  left:0;
+  top:0;
+  cursor:pointer;
+}
+
+/* SUBMIT */
+.submit-btn{
+  width:100%;
+  background:#503D27;
+  color:#F3EFE8;
+  padding:18px;
+  border:none;
+  border-radius:20px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-grid">
+    <div>
+      <div class="page-title">ذبيحة</div>
+      <div class="its-id" id="headerITS">00000000</div>
+      <div class="mauze-line">موضوع: <span id="headerMauze">---</span></div>
+    </div>
+    <img src="images/homeicon.png" class="home-icon" onclick="history.back()">
+  </div>
+</div>
+
+<!-- PDF BUTTON -->
+<div class="pdf-box" id="zabihatPdfBtn">
+  ذبيحة نية معلومات
+</div>
+
+<!-- FIRST SECTION -->
+<div class="card">
+
+<div class="gold-header">ذبيحة بركة</div>
+
+<div class="input-row">
+<label>مؤمن ITS ID:</label>
+<input type="text">
+</div>
+
+<div class="input-row">
+<label>الاسم:</label>
+<input type="text">
+</div>
+
+<textarea class="textarea" placeholder="سوں نية سي ذبيحة كيدي هتي؟"></textarea>
+<textarea class="textarea" placeholder="سوں بركة تهئي؟"></textarea>
+<textarea class="textarea" placeholder="ناياب عمل / ملاحظة"></textarea>
+
+<button class="submit-btn">Submit</button>
+
+</div>
+
+<!-- SECOND SECTION -->
+<div class="card">
+
+<div class="gold-header">تقديم الذبيحة</div>
+
+<div class="input-row">
+<label>مؤمن ITS ID:</label>
+<input type="text">
+</div>
+
+<div class="input-row">
+<label>الاسم:</label>
+<input type="text">
+</div>
+
+<div class="input-row">
+<label>ذبيحة ني گنتي:</label>
+<input type="text">
+</div>
+
+<div class="input-row">
+<label>جملةً رقم:</label>
+<input type="text">
+</div>
+
+<div class="upload-section">
+  <div class="upload-row">
+    <div class="upload-box">
+      Upload File
+      <input type="file">
+    </div>
+    <div class="upload-label">رسيد</div>
+  </div>
+</div>
+
+<textarea class="textarea" placeholder="ناياب عمل / ملاحظة"></textarea>
+
+<button class="submit-btn">Submit</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+/* ================= CONFIG ================= */
+
+const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzM5z3Morxczbveurlwuk_DRJ5OIQuHIn70H1atOtzj28JMqz0pQ9OWiFwBWgCAdak3Kg/exec";
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZiQMHJFJvnQ0t5DBhHhDBAEfIUkg8e435_K9wiPTjuYVCnPCbw3Xxnw_Ey1gKjKOTHA/exec";
+const PAGE_FOLDER_NAME = "zabihat page photo";
+
+/* ================= HEADER ================= */
+
+const itsFromStorage = localStorage.getItem("itsId") || "";
+const nameFromStorage = localStorage.getItem("name") || "";
+const mauzeFromStorage = localStorage.getItem("mauze") || "";
+
+document.getElementById("headerITS").innerText = itsFromStorage;
+document.getElementById("headerMauze").innerText = mauzeFromStorage;
+
+/* ================= PDF ================= */
+
+document.getElementById("zabihatPdfBtn")
+.addEventListener("click", function(){
+
+  const pdfLink = localStorage.getItem("zabihatPdf");
+
+  if(!pdfLink || pdfLink === "undefined" || pdfLink.trim() === ""){
+    alert("PDF not available for this user.");
+    return;
+  }
+
+  window.open(pdfLink, "_blank");
+});
+
+/* =====================================================
+   SECTION 1 → Zabihat Barka
+===================================================== */
+
+const firstCard = document.querySelectorAll(".card")[0];
+const firstSubmit = firstCard.querySelector(".submit-btn");
+
+firstSubmit.addEventListener("click", async function(){
+
+  firstSubmit.disabled = true;
+  firstSubmit.innerText = "Submitting...";
+
+  try{
+
+    const inputs = firstCard.querySelectorAll("input");
+    const textareas = firstCard.querySelectorAll(".textarea");
+
+    await fetch(BACKEND_URL,{
+      method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        page_identifier:"Zabihat Barka Answers",
+        its: itsFromStorage,
+        name: nameFromStorage,
+        mauze: mauzeFromStorage,
+        answer:{
+          barka_momin_its_id: inputs[0].value,
+          barka_momin_name: inputs[1].value,
+          sawal_1: textareas[0].value,
+          sawal_2: textareas[1].value,
+          barka_nayam_amal: textareas[2].value
+        }
+      })
+    });
+
+    alert("Barka Submitted Successfully");
+
+  }catch(error){
+    console.error(error);
+    alert("Submission Failed");
+  }
+
+  firstSubmit.disabled = false;
+  firstSubmit.innerText = "Submit";
+});
+
+/* =====================================================
+   SECTION 2 → Taqdeem Zabihat
+===================================================== */
+
+const secondCard = document.querySelectorAll(".card")[1];
+const secondSubmit = secondCard.querySelector(".submit-btn");
+const fileInput = secondCard.querySelector("input[type='file']");
+
+let selectedFile = null;
+
+fileInput.addEventListener("change", function(){
+  selectedFile = this.files[0];
+});
+
+secondSubmit.addEventListener("click", async function(){
+
+  secondSubmit.disabled = true;
+  secondSubmit.innerText = "Submitting...";
+
+  try{
+
+    let uploadedFileUrl = "";
+
+    /* ===== FILE UPLOAD ===== */
+
+    
+
+    if(selectedFile){
+
+      const reader = new FileReader();
+
+      const base64Data = await new Promise(resolve=>{
+        reader.onload = ()=> resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(selectedFile);
+      });
+
+      const uploadResponse = await fetch(UPLOAD_URL,{
+        method:"POST",
+        headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action:"uploadFile",
+          pageName: PAGE_FOLDER_NAME,
+          fileName: selectedFile.name,
+          mimeType: selectedFile.type,
+          fileData: base64Data
+        })
+      });
+
+      const uploadResult = await uploadResponse.json();
+
+      if(uploadResult.status === "success"){
+        uploadedFileUrl = uploadResult.fileUrl;
+      } else {
+        throw new Error(uploadResult.message);
+      }
+    }
+
+    const inputs = secondCard.querySelectorAll("input");
+    const textareas = secondCard.querySelectorAll(".textarea");
+
+    await fetch(BACKEND_URL,{
+      method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        page_identifier:"Taqdeem Zabihat Answers",
+        its: itsFromStorage,
+        name: nameFromStorage,
+        mauze: mauzeFromStorage,
+        answer:{
+          taqdeem_momin_its_id: inputs[0].value,
+          taqdeem_momin_name: inputs[1].value,
+          zabihat_ni_ginti: inputs[2].value,
+          jumla_rakam: inputs[3].value,
+          raseed_url: uploadedFileUrl,
+          taqdeem_nayam_amal: textareas[0].value
+        }
+      })
+    });
+
+    alert("Taqdeem Submitted Successfully");
+
+  }catch(error){
+    console.error(error);
+    alert("Submission Failed");
+  }
+
+  secondSubmit.disabled = false;
+  secondSubmit.innerText = "Submit";
+});
+
+});
+</script>
+
+</body>
+</html>

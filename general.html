@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>عام · بيان وإعلام (تخطيط دقيق حسب الصورة)</title>
+  <style>
+    @font-face {
+  font-family: 'Fatemimaqala';
+  src: url('font/Fatemimaqala.ttf') format('truetype');
+  font-display: swap;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Fatemimaqala','Segoe UI',sans-serif;
+}
+
+body{
+  background:#F3EFE8;
+  display:flex;
+  justify-content:center;
+  padding:10px;
+  color:#503D27;
+}
+
+.app{
+  max-width:460px;
+  width:100%;
+  background:#F3EFE8;
+  border-radius:18px;
+  direction:rtl;
+}
+    /* ========== HEADER ========== */
+    .header {
+      background: #AE8F51;
+      color: #503D27;
+      padding: 22px 18px 28px 18px;
+      border-radius: 18px 18px 0 0;
+    }
+    .header-grid {
+      display: grid;
+      grid-template-columns: 80px 1fr 160px;
+      align-items: start;
+      gap: 8px;
+      align-items: start;
+    }
+    .page-badge {
+      min-width: 60px;
+      height: auto;
+      background: rgba(243,239,232,0.25);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      box-sizing: border-box;
+      box-shadow: none;
+    }
+    .page-badge-img { width:100%; height:100%; object-fit:contain; border-radius:8px; }
+    .page-badge-wrapper { display:flex; align-items:center; gap:8px; }
+    .page-name { font-size: 20px; font-weight:700; color:#503D27; white-space:nowrap; }
+    .its-id {
+      font-size: 24px;
+      font-weight: 800;
+      display: block;
+      margin-top: 6px;
+      line-height: 1;
+    }
+    .header-left { display:flex; flex-direction:column; align-items:flex-start; }
+    .header-center { text-align: center; }
+    .header-right { display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-start; }
+    .mauze-line { font-size: 24px; margin-top: 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .header-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      direction: rtl;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+    .header-top .home-icon {
+      cursor: pointer;
+      font-size: 2.2rem;
+    }
+    .header-top .its-id { font-weight: 700; }
+    .header-top .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .page-icon {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .header-info {
+      margin-top: 8px;
+      line-height: 1.6;
+      font-size: 1.4rem;
+      direction: rtl;
+      text-align: right;
+    }
+    .header-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.08);
+      padding: 8px 12px;
+      border-radius: 0;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    /* ========== TABS ========== */
+  .tabs{
+  display:flex;
+  gap:10px;
+  padding:15px 0;
+}
+
+.tab{
+  flex:1;
+  background:#E9DFCF;
+  border:none;
+  padding:12px;
+  border-radius:12px;
+  font-size:20px;
+  color:#503D27;
+  cursor:pointer;
+}
+
+.tab.active{
+  background:#AE8F51;
+  color:#503D27;
+}
+
+    /* ========== MAIN CARD ========== */
+    .card{
+  background:#E9DFCF;
+  padding:18px;
+  border-radius:18px;
+}
+
+.gold-header{
+  background:#AE8F51;
+  color:#503D27;
+  font-size:24px;
+  text-align:center;
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+    /* ---------- question rows (calendar) ---------- */
+   .question-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#E9DFCF; /* match other pages */
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:14px;
+}
+
+.question-text{
+  font-size:24px;
+  color:#503D27;
+}
+
+.date-badge{
+  background:#AE8F51;
+  color:#503D27;
+  padding:6px 12px;
+  border-radius:12px;
+  font-size:16px;
+}
+
+    .calendar-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      background: transparent;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      padding: 6px;
+    }
+    .calendar-icon img { width: 30px; height: 30px; display: block; }
+
+    /* ===== نمط الصفوف التي تحتوي على نص على اليمين وحقل إدخال على اليسار ===== */
+    .label-input-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:14px 0;
+  gap:12px;
+}
+
+.label-text{
+  font-size:24px;
+}
+
+.small-input{
+  flex:1;
+  background:#AE8F51;
+  border:none;
+  border-radius:12px;
+  padding:12px;
+  font-size:24px;
+  color:#503D27;
+  text-align:right;
+}
+
+    /* ===== CHECKBOX ROWS ===== */
+    .checkbox-group {
+      margin: 18px 0 14px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      background: transparent;
+      border-radius: 0;
+      padding: 8px 0;
+      margin: 12px 0;
+      border: none;
+      gap: 20px;
+      direction: rtl;
+    }
+    .checkbox-row input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border: 2px solid #503D27;
+      border-radius: 6px;
+      background: #F3EFE8;
+      display: inline-block;
+      position: relative;
+      flex-shrink: 0;
+      margin: 0;
+      order: 2;
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"]:checked {
+      background: #503D27;
+      border-color: #503D27;
+    }
+    .checkbox-row input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      top: 0px;
+      left: 6px;
+      color: #F3EFE8;
+      font-size: 18px;
+      line-height: 28px;
+    }
+    .checkbox-row label {
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #503D27;
+      line-height: 1.4;
+      flex: 1;
+      text-align: right;
+      order: 1;
+    }
+
+    /* ---------- upload area ---------- */
+    .upload-section {
+      margin: 10px 0 8px;
+    }
+    .upload-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      direction: ltr; /* ensure upload button appears left and label right */
+    }
+    .upload-label {
+      font-size: 1.8rem;
+      color: #503D27;
+      margin-left: auto;
+      flex: 0 0 auto;
+    }
+    .upload-box {
+      border: 2px dashed #503D27;
+      background: #AE8F51;
+      border-radius: 24px;
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #503D27;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: none;
+    }
+    .upload-box input {
+      opacity: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      cursor: pointer;
+    }
+    .upload-icon {
+      font-size: 2.5rem;
+    }
+    .file-preview {
+      background: #AE8F51;
+      border-radius: 18px;
+      padding: 14px 22px;
+      margin-top: 12px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: none;
+      direction: ltr;
+    }
+    .remove-file {
+      background: none;
+      border: none;
+      font-size: 2.2rem;
+      cursor: pointer;
+      color: #AE8F51;
+      padding: 0 8px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 26px;
+      background: #F3EFE8;
+      border-radius: 0;
+      margin: 12px 0 5px;
+      overflow: hidden;
+      border: 1px solid #E2DACB;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #AE8F51;
+      width: 0%;
+      transition: width 0.2s;
+    }
+
+    /* ---------- NOTES TEXTAREA ---------- */
+    .textarea {
+      width: 100%;
+      padding: 24px 28px;
+      font-size: 1.7rem;
+      border: 1px solid #E2DACB;
+      border-radius: 16px;
+      margin: 22px 0 16px;
+      resize: vertical;
+      min-height: 150px;
+      background: #AE8F51;
+      color: #503D27;
+      box-shadow: none;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* previously removed forced shadows for question row children */
+    .textarea::placeholder {
+      color: #503D27;
+      font-size: 1.6rem;
+      text-align: right;
+      opacity: 1;
+    }
+
+    /* submit button */
+    .submit-btn {
+      background: #503D27;
+      color: #F3EFE8;
+      border: none;
+      width: 100%;
+      padding: 22px;
+      font-size: 2.2rem;
+      font-weight: 700;
+      border-radius: 20px;
+      box-shadow: none;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .submit-btn:active { background: #503D27; transform: scale(0.98); }
+
+    /* ========== MODALS ========== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0); /* remove dark overlay for flat look */
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 12px;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+      background: #F3EFE8; /* match page background */
+      width: 100%;
+      max-width: 460px;
+      border-radius: 18px;
+      padding: 20px 16px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: none; /* ensure no shadow */
+      border: none;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.7rem;
+      font-weight: 700;
+      background: #AE8F51;
+      padding: 16px 24px;
+      border-radius: 0;
+      margin-bottom: 20px;
+      box-shadow: none;
+    }
+    .close-btn {
+      font-size: 2.5rem;
+      cursor: pointer;
+      padding: 0 10px;
+    }
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7,1fr);
+      text-align: center;
+      font-weight: 600;
+      color: #503D27;
+      font-size: 1.4rem;
+      margin: 15px 0 8px;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7,1fr);
+      gap: 5px;
+    }
+    .cal-day {
+      background: #F3EFE8;
+      padding: 12px 2px;
+      text-align: center;
+      border-radius: 10px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      border: none; /* remove cell borders/shadows */
+    }
+    .cal-day.today { background: #E2DACB; border: none; }
+    .cal-day.selected { background: #503D27; color: #F3EFE8; box-shadow: none; }
+    .hijri-num { font-weight: 700; font-size: 1.6rem; }
+    .eng-num { font-size: 1.1rem; }
+
+    /* global popup */
+    #globalPopup {
+      position: fixed;
+      bottom: 30px; left: 20px; right: 20px;
+      background: #503D27;
+      color: #F3EFE8;
+      text-align: center;
+      padding: 20px;
+      border-radius: 0;
+      font-size: 1.8rem;
+      z-index: 3000;
+      display: none;
+      max-width: 420px;
+      margin: 0 auto;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-grid">
+      <div class="header-left">
+        <div class="mauze-line">موضوع: <span id="headerMauze">سيفي فاطمي حلّة بيبي</span></div>
+        <span class="its-id" id="headerITS">12345678</span>
+      </div>
+
+      <div class="header-center">
+        <!-- center intentionally left for spacing -->
+      </div>
+
+      <div class="header-right">
+        <div style="display:flex; gap:6px; align-items:center; justify-content:flex-end;">
+          <img src="images/homeicon.png" class="home-icon" alt="home" onclick="history.back()">
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="tabBayan">بيان</button>
+    <button class="tab" id="tabElaam">اعلام ويديا</button>
+  </div>
+
+  <div class="card">
+    <div class="gold-header">رپورٹ</div>
+
+    <!-- ===== 4 أسئلة مع أيقونة التقويم ===== -->
+    <div class="question-row">
+      <div class="question-text"><span>مسجد مركز ما مجموعي بيان كيدو؟</span><span class="date-badge" id="badge1" style="display:none;"></span></div>
+      <div class="calendar-icon" onclick="openCalendar('badge1')"><img src="images/calendar Button.png" alt="calendar"></div>
+    </div>
+    <div class="question-row">
+      <div class="question-text"><span>مسجد مركز ما اعلام ني ويڈيو بتاوي؟</span><span class="date-badge" id="badge2" style="display:none;"></span></div>
+      <div class="calendar-icon" onclick="openCalendar('badge2')"><img src="images/calendar Button.png" alt="calendar"></div>
+    </div>
+    <div class="question-row">
+      <div class="question-text"><span>تعويذ ني مجموعي تفهيم كيدي؟</span><span class="date-badge" id="badge3" style="display:none;"></span></div>
+      <div class="calendar-icon" onclick="openCalendar('badge3')"><img src="images/calendar Button.png" alt="calendar"></div>
+    </div>
+    <div class="question-row">
+      <div class="question-text"><span>اعلام نا كوردينٹر ساتهے اجتما كيدو؟</span><span class="date-badge" id="badge4" style="display:none;"></span></div>
+      <div class="calendar-icon" onclick="openCalendar('badge4')"><img src="images/calendar Button.png" alt="calendar"></div>
+    </div>
+
+    <!-- ===== حقلين نصيين: النص على اليمين والحقل على اليسار (مطابق للصورة) ===== -->
+    <div class="label-input-row">
+      <span class="label-text">Inactive ECITS ID</span>
+      <input class="small-input" type="text" id="ecInactive" placeholder="">
+    </div>
+    <div class="label-input-row">
+      <span class="label-text">Assign New EC</span>
+      <input class="small-input" type="text" id="ecNew" placeholder="">
+    </div>
+
+    <!-- ===== السؤال الخامس مع أيقونة التقويم ===== -->
+    <div class="question-row">
+      <div class="question-text"><span>١٢ امور نا كوردينٹر ساتهے اجتما كيدو؟</span><span class="date-badge" id="badge5" style="display:none;"></span></div>
+      <div class="calendar-icon" onclick="openCalendar('badge5')"><img src="images/calendar Button.png" alt="calendar"></div>
+    </div>
+
+    <!-- ===== مربعات الاختيار ===== -->
+    <div class="checkbox-group">
+      <div class="checkbox-row">
+        <input type="checkbox" id="approveCheck">
+        <label for="approveCheck">نية approve كروا واسطے تفهيم كيدي؟</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="appCheck">
+        <label for="appCheck">اعلام App/website سمجهايو؟</label>
+      </div>
+    </div>
+
+    <!-- ===== رفع الملفات ===== -->
+    <div class="upload-section">
+      <div class="upload-row">
+        <div class="upload-box">
+          <span class="upload-icon"></span> Upload File
+          <input type="file" id="fileInput">
+        </div>
+        <div class="upload-label">تصاوير</div>
+      </div>
+      <div id="filePreview" class="file-preview" style="display:none;"><span id="fileName"></span><button class="remove-file" id="removeFileBtn">✕</button></div>
+      <div id="uploadProgress" class="progress-bar" style="display:none;"><div id="progressFill" class="progress-fill"></div></div>
+    
+    </div>
+
+    <!-- ===== حقل الملاحظات ===== -->
+    <textarea class="textarea" id="notesField" placeholder="نياب عمل / ملاحظة"></textarea>
+
+    <button class="submit-btn" id="submitBtn">Submit</button>
+  </div>
+
+  <!-- ===== نافذة التقويم ===== -->
+  <div id="calendarModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header"><span>شهر رمضان المعظم ١٤٤٧ هـ</span><span class="close-btn" onclick="closeCalendar()">✕</span></div>
+      <div class="weekdays"><div>السبت</div><div>الأحد</div><div>الإثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div></div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== PDF و video ===== -->
+  <div id="pdfModal" class="modal"><div class="modal-content" style="padding:10px;"><div style="text-align:left; font-size:2.5rem; cursor:pointer;" onclick="document.getElementById('pdfModal').classList.remove('show')">✕</div><iframe src="media/Elaam%20Khidmat%20-%20Talabat%20Bayan%20Mawad.pdf" width="100%" height="400" style="border-radius:28px;"></iframe></div></div>
+  <div id="videoModal" class="modal"><div class="modal-content" style="padding:10px;"><div style="text-align:left; font-size:2.5rem; cursor:pointer;" onclick="document.getElementById('videoModal').classList.remove('show')">✕</div><video controls width="100%"><source src="media/WhatsApp%20Video%202026-02-19%20at%202.17.44%20PM.mp4"></video></div></div>
+
+  <div id="globalPopup"></div>
+</div>
+
+
+
+<script>
+(function(){
+
+/* ================= CONFIG ================= */
+
+const UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzM5z3Morxczbveurlwuk_DRJ5OIQuHIn70H1atOtzj28JMqz0pQ9OWiFwBWgCAdak3Kg/exec";
+
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzZiQMHJFJvnQ0t5DBhHhDBAEfIUkg8e435_K9wiPTjuYVCnPCbw3Xxnw_Ey1gKjKOTHA/exec";
+
+/* 🔴 CHANGE THIS PER PAGE */
+const PAGE_FOLDER_NAME = "general page photo";
+
+/* ================= GLOBAL ================= */
+
+const fileInput = document.getElementById("fileInput");
+const filePreview = document.getElementById("filePreview");
+const fileNameSpan = document.getElementById("fileName");
+const removeBtn = document.getElementById("removeFileBtn");
+const submitBtn = document.getElementById("submitBtn");
+
+let selectedFile = null;
+
+/* ================= POPUP ================= */
+
+function showPopup(message){
+  const popup = document.getElementById("globalPopup");
+  popup.innerText = message;
+  popup.style.display = "block";
+  setTimeout(()=> popup.style.display = "none",3000);
+}
+
+/* ================= FILE SELECT ================= */
+
+fileInput.addEventListener("change", function () {
+  selectedFile = this.files[0];
+  if (selectedFile) {
+    fileNameSpan.textContent = selectedFile.name;
+    filePreview.style.display = "flex";
+  }
+});
+
+removeBtn.addEventListener("click", function () {
+  fileInput.value = "";
+  selectedFile = null;
+  filePreview.style.display = "none";
+});
+
+/* ================= HEADER DATA ================= */
+
+const itsId = localStorage.getItem('itsId');
+const mauze = localStorage.getItem('mauze');
+
+if (itsId) document.getElementById('headerITS').innerText = itsId;
+if (mauze) document.getElementById('headerMauze').innerText = mauze;
+
+/* ================= BAYAN & ELAAM ================= */
+
+document.getElementById("tabBayan").onclick = function(){
+  document.getElementById("pdfModal").classList.add("show");
+};
+
+document.getElementById("tabElaam").onclick = function(){
+  document.getElementById("videoModal").classList.add("show");
+};
+
+window.addEventListener("click", function(e){
+  if(e.target.classList.contains("modal")){
+    e.target.classList.remove("show");
+  }
+});
+
+/* ================= CALENDAR ================= */
+
+const calendarModal = document.getElementById('calendarModal');
+const calendarGrid = document.getElementById('calendarGrid');
+let activeBadgeId = null;
+
+window.openCalendar = function(id){
+  activeBadgeId = id;
+  calendarModal.classList.add('show');
+};
+
+window.closeCalendar = function(){
+  calendarModal.classList.remove('show');
+};
+
+function renderCal(){
+  calendarGrid.innerHTML = "";
+  const englishStart = new Date(2026,1,17);
+  const offset = 4;
+
+  for(let i=0;i<offset;i++){
+    calendarGrid.appendChild(document.createElement("div"));
+  }
+
+  for(let i=0;i<30;i++){
+    let hijri = i+1;
+    let d = new Date(englishStart);
+    d.setDate(englishStart.getDate()+i);
+
+    let cell = document.createElement("div");
+    cell.className="cal-day";
+
+    cell.innerHTML = `
+      <div class="hijri-num">${hijri}</div>
+      <div class="eng-num">${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}</div>
+    `;
+
+    cell.onclick = function(){
+      const fullDate =
+        String(hijri).padStart(2,'0') + "/09/1447 (" +
+        String(d.getDate()).padStart(2,'0') + "/" +
+        String(d.getMonth()+1).padStart(2,'0') + "/" +
+        d.getFullYear() + ")";
+
+      const badge = document.getElementById(activeBadgeId);
+      badge.style.display="inline-flex";
+      badge.innerText = fullDate;
+      badge.dataset.full = fullDate;
+
+      closeCalendar();
+    };
+
+    calendarGrid.appendChild(cell);
+  }
+}
+
+renderCal();
+
+function getBadge(id){
+  const b = document.getElementById(id);
+  return (b && b.dataset.full) ? b.dataset.full : "";
+}
+
+/* ================= SUBMIT ================= */
+
+submitBtn.addEventListener('click', async function(){
+
+  submitBtn.disabled = true;
+  submitBtn.innerText = "Submitting...";
+
+  try {
+
+    const its = document.getElementById('headerITS').innerText || "";
+    const name = localStorage.getItem('name') || "";
+    const mauze = localStorage.getItem('mauze') || "";
+
+    let uploadedFileUrl = "";
+
+    /* ===== STEP 1: UPLOAD FILE ===== */
+
+    if (selectedFile) {
+
+      const reader = new FileReader();
+
+      const base64Data = await new Promise(resolve=>{
+        reader.onload = ()=> resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(selectedFile);
+      });
+
+      const uploadResponse = await fetch(UPLOAD_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          action: "uploadFile",
+          pageName: PAGE_FOLDER_NAME,
+          fileName: selectedFile.name,
+          mimeType: selectedFile.type,
+          fileData: base64Data
+        })
+      });
+
+      const uploadResult = await uploadResponse.json();
+      console.log(uploadResult);
+
+      if(uploadResult.status === "success"){
+        uploadedFileUrl = uploadResult.fileUrl;
+      } else {
+        throw new Error(uploadResult.message);
+      }
+    }
+
+    /* ===== STEP 2: SAVE FORM ===== */
+
+    await fetch(BACKEND_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        page_identifier: "General Answers",
+        its,
+        name,
+        mauze,
+        tasavir_url: uploadedFileUrl,
+        answer: {
+          masjid_bayan_date: getBadge('badge1'),
+          elaam_video_date: getBadge('badge2'),
+          taweez_tafheem_date: getBadge('badge3'),
+          ec_meeting_date: getBadge('badge4'),
+          inactive_ec_its_id: document.getElementById('ecInactive').value,
+          assign_new_ec: document.getElementById('ecNew').value,
+          umoor_meeting_date: getBadge('badge5'),
+          niyat_approve: document.getElementById('approveCheck').checked,
+          elaam_app_website: document.getElementById('appCheck').checked,
+          comments: document.getElementById('notesField').value
+        }
+      })
+    });
+
+    showPopup("✅ Submitted Successfully");
+
+  } catch(error){
+    console.error(error);
+    showPopup("❌ Submission Failed");
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.innerText = "Submit";
+
+});
+
+})();
+</script>
+</body>
+</html>
